@@ -1,0 +1,33 @@
+name: Clingo
+
+on:
+  push:
+
+jobs:
+  run:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+        python-version: ["3.12", "3.13"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Conda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: ${{ matrix.python-version }}
+          channels: conda-forge
+          channel-priority: strict
+          activate-environment: potassco
+          auto-update-conda: true
+
+      - name: Setup
+        shell: bash -l {0}
+        run: |
+          conda install clingo
+
+      - name: Run
+        shell: bash -l {0}
+        run: |
+          clingo --version
